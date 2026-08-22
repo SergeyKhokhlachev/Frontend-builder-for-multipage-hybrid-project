@@ -151,7 +151,6 @@
 		width: 100%;
 		height: 48px;
 		margin-right: 12px;
-		background-color: var(--color-background-secondary);
 
 		.search {
 			display: flex;

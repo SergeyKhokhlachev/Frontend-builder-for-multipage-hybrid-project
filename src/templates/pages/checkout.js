@@ -1,3 +1,5 @@
+import { pageLoader } from '@/common/helpers';
+
 export const checkoutPage = {
 	checkout: null,
 
@@ -10,15 +12,28 @@ export const checkoutPage = {
 					import('@/components/features/checkout/checkout.vue'),
 				]);
 
-				this.formVue = createApp(Checkout).mount($checkout);
+				this.checkout = createApp(Checkout)
+					.mixin({
+						mounted() {
+							if (this.$options.name === Checkout.name || !this.$parent) {
+								pageLoader.hide();
+							}
+						},
+					})
+					.mount($checkout);
 			} catch (error) {
 				console.error(error);
+				pageLoader.hide();
 			}
+		} else {
+			pageLoader.hide();
 		}
 	},
 
 	destroy() {
-		this.checkout?.unmount();
-		this.checkout = null;
+		if (this.checkout) {
+			this.checkout.unmount();
+			this.checkout = null;
+		}
 	},
 };

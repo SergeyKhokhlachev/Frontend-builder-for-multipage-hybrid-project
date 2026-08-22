@@ -1,4 +1,4 @@
-import { hasDestroy } from '@/common/helpers';
+import { hasDestroy, pageLoader } from '@/common/helpers';
 import { breakpoint } from '@/common/breakpoint';
 
 import Collapse from '@/components/shared/collapse/collapse';
@@ -36,6 +36,8 @@ export const catalogPage = {
 
 		const $productSort = container.querySelector('.js-product-sort');
 		if ($productSort) this.productSort = new Form($productSort);
+
+		pageLoader.hide();
 	},
 
 	destroy() {

@@ -1,4 +1,4 @@
-import { hasDestroy } from '@/common/helpers';
+import { hasDestroy, pageLoader } from '@/common/helpers';
 
 import SwiperCarusel from '@/components/shared/swiper/swiper-carusel/swiper-carusel';
 
@@ -31,6 +31,8 @@ export const shopsPage = {
 
 		const $swiperViewed = container.querySelector('.js-swiper-viewed');
 		if ($swiperViewed) this.swiperViewed = new SwiperCarusel($swiperViewed);
+
+		pageLoader.hide();
 	},
 
 	destroy() {

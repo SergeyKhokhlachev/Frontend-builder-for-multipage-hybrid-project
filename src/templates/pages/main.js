@@ -1,4 +1,4 @@
-import { hasDestroy } from '@/common/helpers';
+import { hasDestroy, pageLoader } from '@/common/helpers';
 import { breakpoint } from '@/common/breakpoint';
 
 import SwiperBanner from '@/components/shared/swiper/swiper-banner/swiper-banner';
@@ -41,11 +41,13 @@ export const mainPage = {
 					import('@/components/features/common/main-faq/main-faq.vue'),
 				]);
 
-				this.formVue = createApp(MainFaq).mount($mainFaq);
+				this.mainFaq = createApp(MainFaq).mount($mainFaq);
 			} catch (error) {
 				console.error(error);
 			}
 		}
+
+		pageLoader.hide();
 	},
 
 	destroy() {

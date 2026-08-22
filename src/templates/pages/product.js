@@ -1,4 +1,4 @@
-import { hasDestroy } from '@/common/helpers';
+import { hasDestroy, pageLoader } from '@/common/helpers';
 import Tabs from '@/components/shared/tabs/tabs';
 import SwiperThumbs from '@/components/shared/swiper/swiper-thumbs/swiper-thumbs';
 import SwiperCarusel from '@/components/shared/swiper/swiper-carusel/swiper-carusel';
@@ -22,6 +22,8 @@ export const productPage = {
 
 		const $reviews = container.querySelector('.js-reviews');
 		if ($reviews) this.reviews = new Reviews($reviews);
+
+		pageLoader.hide();
 	},
 
 	destroy() {

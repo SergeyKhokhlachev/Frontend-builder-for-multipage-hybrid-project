@@ -1,4 +1,4 @@
-import { hasDestroy } from '@/common/helpers';
+import { hasDestroy, pageLoader } from '@/common/helpers';
 
 import Collapse from '@/components/shared/collapse/collapse';
 import Dropdown from '@/components/shared/dropdown/dropdown';
@@ -47,6 +47,8 @@ export const uikitPage = {
 				console.error(error);
 			}
 		}
+
+		pageLoader.hide();
 	},
 
 	destroy() {

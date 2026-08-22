@@ -46,6 +46,26 @@ const priceFormatter = new Intl.NumberFormat('ru-RU', {
 	maximumFractionDigits: 0,
 });
 
+interface PageLoader {
+	loader: HTMLElement | null;
+	init: (selector: string) => void;
+	show: () => void;
+	hide: () => void;
+}
+
+const pageLoader: PageLoader = {
+	loader: null,
+	init(selector: string) {
+		this.loader = document.querySelector(selector);
+	},
+	show() {
+		this.loader?.classList.add('active');
+	},
+	hide() {
+		this.loader?.classList.remove('active');
+	},
+};
+
 function disableScroll() {
 	const pagePosition = window.scrollY;
 	document.body.classList.add('disable-scroll');
@@ -70,4 +90,4 @@ function hasDestroy(component: { destroy?(): void }) {
 	if (component && typeof component.destroy === 'function') return true;
 }
 
-export { classInstance, priceFormatter, disableScroll, enableScroll, clickOutside, hasDestroy };
+export { classInstance, priceFormatter, pageLoader, disableScroll, enableScroll, clickOutside, hasDestroy };

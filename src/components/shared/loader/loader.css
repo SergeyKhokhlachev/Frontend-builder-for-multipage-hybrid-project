@@ -14,8 +14,8 @@
 	background-color: var(--color-background-primary);
 	opacity: 0;
 	transition:
-		opacity 0.5s var(--transition),
-		visibility 0.5s var(--transition);
+		opacity var(--transition),
+		visibility var(--transition);
 
 	&::after {
 		width: 80px;
@@ -31,6 +31,9 @@
 	&.active {
 		visibility: visible;
 		opacity: 1;
+		transition:
+			opacity 0s linear,
+			visibility 0s linear;
 	}
 
 	@mixin media $desktopS {
